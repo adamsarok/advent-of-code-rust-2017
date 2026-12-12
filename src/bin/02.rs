@@ -24,7 +24,7 @@ pub fn part_two(input: &str) -> Option<u64> {
         row.sort_by(|a,b| b.cmp(a));
         for i in 0..row.len() {
             for j in i+1..row.len() {
-                if &row[i] % &row[j] == 0 {
+                if row[i].is_multiple_of(row[j]) {
                     result += u64::from(row[i] / row[j]);
                 }
             }
