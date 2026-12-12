@@ -13,7 +13,7 @@ fn compare_digit(input: &str, skip: usize) -> Option<u64> {
         .trim()
         .chars()
         .filter_map(|ch| ch.to_digit(10))
-        .collect();
+        .collect();  //|ch| is closure, equivalent to a lambda in C#
     let successors = digits
         .iter()
         .cycle()
