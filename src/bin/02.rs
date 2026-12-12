@@ -17,12 +17,18 @@ pub fn part_one(input: &str) -> Option<u64> {
 pub fn part_two(input: &str) -> Option<u64> {
     let mut result: u64 = 0;
     for line in input.lines() {
-        let row: Vec<u32> = line
+        let mut row: Vec<u32> = line
             .split_whitespace()
             .map(|word| word.parse::<u32>().expect("expected a number"))
             .collect();
-        // TODO
-        //result += u64::from(max-min);
+        row.sort_by(|a,b| b.cmp(a));
+        for i in 0..row.len() {
+            for j in i+1..row.len() {
+                if &row[i] % &row[j] == 0 {
+                    result += u64::from(row[i] / row[j]);
+                }
+            }
+        }
     }
     Some(result)
 }
@@ -40,6 +46,6 @@ mod tests {
     #[test]
     fn test_part_two() {
         let result = part_two(&advent_of_code::template::read_file("examples", DAY));
-        assert_eq!(result, None);
+        assert_eq!(result, Some(9));
     }
 }
