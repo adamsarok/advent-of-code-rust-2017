@@ -1,15 +1,14 @@
+use advent_of_code::line_to_vec_u32;
+
 advent_of_code::solution!(2);
 
 pub fn part_one(input: &str) -> Option<u64> {
     let mut result: u64 = 0;
     for line in input.lines() {
-        let row: Vec<u32> = line
-            .split_whitespace()
-            .map(|word| word.parse::<u32>().expect("expected a number"))
-            .collect();
+        let row = line_to_vec_u32(line)?;
         let min = *row.iter().min()?;
         let max = *row.iter().max()?;
-        result += u64::from(max-min);
+        result += u64::from(max - min);
     }
     Some(result)
 }
@@ -17,13 +16,10 @@ pub fn part_one(input: &str) -> Option<u64> {
 pub fn part_two(input: &str) -> Option<u64> {
     let mut result: u64 = 0;
     for line in input.lines() {
-        let mut row: Vec<u32> = line
-            .split_whitespace()
-            .map(|word| word.parse::<u32>().expect("expected a number"))
-            .collect();
-        row.sort_by(|a,b| b.cmp(a));
+        let mut row = line_to_vec_u32(line)?;
+        row.sort_unstable_by(|a, b| b.cmp(a));
         for i in 0..row.len() {
-            for j in i+1..row.len() {
+            for j in i + 1..row.len() {
                 if row[i].is_multiple_of(row[j]) {
                     result += u64::from(row[i] / row[j]);
                 }
