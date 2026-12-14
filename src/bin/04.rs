@@ -8,11 +8,10 @@ pub fn part_one(input: &str) -> Option<u64> {
         let mut hash_set = HashSet::new();
         let mut valid = true;
         for word in line.split_whitespace() {
-            if hash_set.contains(word) {
+            if !hash_set.insert(word) {
                 valid = false;
                 break;
             }
-            hash_set.insert(word);
         }
         if valid {
             result += 1;
@@ -27,14 +26,12 @@ pub fn part_two(input: &str) -> Option<u64> {
         let mut hash_set = HashSet::new();
         let mut valid = true;
         for word in line.split_whitespace() {
-            let mut ordered: Vec<char> = word.chars().into_iter().collect();
-            ordered.sort();
-            let ordered_str = String::from_iter(ordered);
-            if hash_set.contains(&ordered_str) {
+            let mut ordered: Vec<char> = word.chars().collect();
+            ordered.sort_unstable();
+            if !hash_set.insert(ordered) {
                 valid = false;
                 break;
             }
-            hash_set.insert(ordered_str);
         }
         if valid {
             result += 1;
