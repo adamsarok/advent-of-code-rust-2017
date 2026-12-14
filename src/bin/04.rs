@@ -3,40 +3,31 @@ use std::{collections::HashSet, str};
 advent_of_code::solution!(4);
 
 pub fn part_one(input: &str) -> Option<u64> {
-    let mut result: u64 = 0;
-    for line in input.lines() {
-        let mut hash_set = HashSet::new();
-        let mut valid = true;
-        for word in line.split_whitespace() {
-            if !hash_set.insert(word) {
-                valid = false;
-                break;
-            }
-        }
-        if valid {
-            result += 1;
-        }
-    }
+    let result: u64 = input
+        .lines()
+        .filter(|line| {
+            let mut hash_set = HashSet::new();
+            line.split_ascii_whitespace()
+                .all(|word| hash_set.insert(word))
+        })
+        .count() as u64;
     Some(result)
 }
 
 pub fn part_two(input: &str) -> Option<u64> {
-    let mut result: u64 = 0;
-    for line in input.lines() {
-        let mut hash_set = HashSet::new();
-        let mut valid = true;
-        for word in line.split_whitespace() {
-            let mut ordered: Vec<char> = word.chars().collect();
-            ordered.sort_unstable();
-            if !hash_set.insert(ordered) {
-                valid = false;
-                break;
-            }
-        }
-        if valid {
-            result += 1;
-        }
-    }
+    let result: u64 = input
+        .lines()
+        .filter(|line| {
+            let mut hash_set = HashSet::new();
+            line
+                .split_ascii_whitespace()
+                .all(|word| {
+                    let mut ordered: Vec<char> = word.chars().collect();
+                    ordered.sort_unstable();
+                    hash_set.insert(ordered)
+            })
+        })
+        .count() as u64;
     Some(result)
 }
 
