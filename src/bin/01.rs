@@ -5,7 +5,7 @@ pub fn part_one(input: &str) -> Option<u64> {
 }
 
 pub fn part_two(input: &str) -> Option<u64> {
-    compare_digit(input, input.trim().len()/2)
+    compare_digit(input, input.trim().len() / 2)
 }
 
 fn compare_digit(input: &str, skip: usize) -> Option<u64> {
@@ -13,16 +13,11 @@ fn compare_digit(input: &str, skip: usize) -> Option<u64> {
         .trim()
         .chars()
         .filter_map(|ch| ch.to_digit(10))
-        .collect();  //|ch| is closure, equivalent to a lambda in C#
-    let successors = digits
-        .iter()
-        .cycle()
-        .skip(skip);
+        .collect(); //|ch| is closure, equivalent to a lambda in C#
+    let successors = digits.iter().cycle().skip(skip);
     let mut result = 0;
     //zip: zips up two iterators into a single iterator of pairs
-    for (&digit, &next) in digits
-        .iter()
-        .zip(successors) {
+    for (&digit, &next) in digits.iter().zip(successors) {
         if digit == next {
             result += u64::from(digit);
         }
