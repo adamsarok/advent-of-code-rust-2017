@@ -48,48 +48,40 @@ pub fn part_one(input: &str) -> Option<u64> {
 */
 
 pub fn part_two(input: &str) -> Option<u64> {
-    //walk through spiral
-    let target:u64 = input.trim().parse::<u64>().ok()?;
-    let mut size:i32 = 1;
-    let mut curr:u64 = 1;
-    let gridSize = target.ilog10() as usize + 1; //guess
-    let mut x:usize = gridSize / 2;
-    let mut y:usize = gridSize / 2;
-    let dx:[i32; 4] = [-1, 0, 1, 0];
-    let dy:[i32; 4] = [0, 1, 0, -1];
-    let mut direction = 0; //R 1, U, L, D, R, U
-    let mut steps = 0;
-    let mut grid = vec![vec![0u64; gridSize]; gridSize];
-    while curr < target {
-        x += dx[direction] as usize;
-        y += dy[direction] as usize;
-        curr = get_neighbors(&grid,x,y)?;
-        grid[x][y] = curr;
-        steps += 1;
-        if steps == size - 1 {
-            if direction == 3 {
-                direction = 0;
-                size += 2;
+    let target = input.trim().parse::<u64>().ok()?;
+    if target == 0 {
+        return Some(1);
+    }
+
+    //converts an array of key-value pairs into a hashmap - only one pair (0,0):1u64
+    let mut grid = std::collections::HashMap::from([((0, 0), 1u64)]);
+    let (mut x, mut y) = (0i32, 0i32);
+    let mut length = 1;
+    loop {
+        // Each pair of turns increases the side length by one.
+        for (dx, dy) in [(1, 0), (0, 1), (-1, 0), (0, -1)] {
+            for _ in 0..length {
+                x += dx;
+                y += dy;
+                let mut value = 0u64;
+                // The center is still empty, so only its neighbors contribute.
+                for nx in x - 1..=x + 1 {
+                    for ny in y - 1..=y + 1 {
+                        if let Some(&neighbor) = grid.get(&(nx, ny)) {
+                            value = value.checked_add(neighbor)?;
+                        }
+                    }
+                }
+                if value > target {
+                    return Some(value);
+                }
+                grid.insert((x, y), value);
             }
-            direction += 1;
-            steps = 0;
+            if dy != 0 {
+                length += 1;
+            }
         }
     }
-    Some(curr)
-}
-
-fn get_neighbors(grid: &[Vec<u64>], x: usize, y: usize) -> Option<u64> {
-    Some(
-        grid[x-1][y-1] +
-        grid[x][y-1] +
-        grid[x+1][y-1] +
-        grid[x+1][y] +
-        grid[x-1][y] +
-        grid[x][y-1] +
-        grid[x-1][y+1] +
-        grid[x][y+1] +
-        grid[x+1][y+1]
-    )
 }
 
 #[cfg(test)]
@@ -104,7 +96,9 @@ mod tests {
 
     #[test]
     fn test_part_two() {
-        let result = part_two(&advent_of_code::template::read_file("examples", DAY));
-        assert_eq!(result, None);
+        assert_eq!(part_two("0"), Some(1));
+        assert_eq!(part_two("1"), Some(2));
+        assert_eq!(part_two("23"), Some(25));
+        assert_eq!(part_two("747"), Some(806));
     }
 }
