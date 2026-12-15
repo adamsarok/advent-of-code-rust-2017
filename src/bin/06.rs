@@ -39,9 +39,6 @@ fn reallocate(banks: &mut [u32]) {
     let mut alloc_index = index;
     for _ in 0..value {
         alloc_index += 1;
-        if alloc_index == index {
-            alloc_index += 1;
-        }
         if alloc_index >= banks.len() {
             alloc_index = 0;
         }
