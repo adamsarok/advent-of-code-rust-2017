@@ -19,12 +19,10 @@ pub fn part_two(input: &str) -> Option<u64> {
         .lines()
         .filter(|line| {
             let mut hash_set = HashSet::new();
-            line
-                .split_ascii_whitespace()
-                .all(|word| {
-                    let mut ordered: Vec<char> = word.chars().collect();
-                    ordered.sort_unstable();
-                    hash_set.insert(ordered)
+            line.split_ascii_whitespace().all(|word| {
+                let mut ordered: Vec<char> = word.chars().collect();
+                ordered.sort_unstable();
+                hash_set.insert(ordered)
             })
         })
         .count() as u64;

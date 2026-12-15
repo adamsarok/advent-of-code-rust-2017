@@ -12,16 +12,16 @@ max of a square is in the bottom right corner
 
 pub fn part_one(input: &str) -> Option<u64> {
     //find which size
-    let target:i32 = input.trim().parse::<i32>().ok()?;
-    let mut size:i32 = 1;
+    let target: i32 = input.trim().parse::<i32>().ok()?;
+    let mut size: i32 = 1;
     while target > size.pow(2) {
         size += 2;
     }
     //start at x: size / 2, y: -(size/2)
     let mut curr = size.pow(2);
     let mut x = size / 2;
-    let mut y = - x;
-    let dx= [-1, 0, 1, 0];
+    let mut y = -x;
+    let dx = [-1, 0, 1, 0];
     let dy = [0, 1, 0, -1];
     let mut direction = 0; //L, U, R, D
     let mut steps = 0;
@@ -36,7 +36,7 @@ pub fn part_one(input: &str) -> Option<u64> {
             steps = 0;
         }
     }
-    Some(u64::from(x.unsigned_abs()) +u64::from(y.unsigned_abs()))
+    Some(u64::from(x.unsigned_abs()) + u64::from(y.unsigned_abs()))
 }
 
 /*

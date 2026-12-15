@@ -1,4 +1,4 @@
-use std::{collections::{HashMap, HashSet}};
+use std::collections::{HashMap, HashSet};
 
 use advent_of_code::line_to_vec_u32;
 
@@ -15,7 +15,7 @@ pub fn part_one(input: &str) -> Option<u64> {
 
 pub fn part_two(input: &str) -> Option<u64> {
     let mut banks = line_to_vec_u32(input)?;
-    let mut seen  = HashMap::new();
+    let mut seen = HashMap::new();
     let mut i = 0u64;
     loop {
         // if let is shorthand for pattern matching Some(...) and getting the value as "previous"
