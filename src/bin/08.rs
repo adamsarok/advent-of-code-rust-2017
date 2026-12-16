@@ -57,10 +57,8 @@ fn solve(input: &str) -> Day08Result {
         max = max.max(*target);
     }
     Day08Result {
-        current_max_value: u64::try_from(*registers.values().max().unwrap())
-            .ok()
-            .unwrap(),
-        historic_max_value: u64::try_from(max).ok().unwrap(),
+        current_max_value: u64::try_from(*registers.values().max().unwrap()).unwrap(),
+        historic_max_value: u64::try_from(max).unwrap(),
     }
 }
 
