@@ -4,7 +4,7 @@ advent_of_code::solution!(8);
 
 struct Day08Result {
     current_max_value: u64,
-    historic_max_value: u64
+    historic_max_value: u64,
 }
 
 pub fn part_one(input: &str) -> Option<u64> {
@@ -20,8 +20,19 @@ fn solve(input: &str) -> Day08Result {
     let mut max = 0i32;
     for line in input.lines() {
         // b inc 5 if a > 1
-        let [register, operation, amount, _, condition_register, operator, value] =
-            line.split_whitespace().collect::<Vec<_>>().try_into().unwrap();
+        let [
+            register,
+            operation,
+            amount,
+            _,
+            condition_register,
+            operator,
+            value,
+        ] = line
+            .split_whitespace()
+            .collect::<Vec<_>>()
+            .try_into()
+            .unwrap();
         let cond_reg_val = *registers.entry(condition_register.to_string()).or_insert(0);
         let target = registers.entry(register.to_string()).or_insert(0); //order matters - * in previous row ends borrow on registers
         let amount: i32 = amount.parse().unwrap();
@@ -33,20 +44,23 @@ fn solve(input: &str) -> Day08Result {
             "!=" => cond_reg_val != value,
             "<=" => cond_reg_val <= value,
             ">=" => cond_reg_val >= value,
-            _ => false
+            _ => panic!("Unknown operator: {operator}"),
         };
-        if cond_satisfied {
-            match operation {
-                "inc" => *target += amount,
-                "dec" => *target -= amount,
-                _ => panic!("Unknown operation: {operation}"),
-            }
-            max = max.max(*target);
+        if !cond_satisfied {
+            continue;
         }
+        match operation {
+            "inc" => *target += amount,
+            "dec" => *target -= amount,
+            _ => panic!("Unknown operation: {operation}"),
+        }
+        max = max.max(*target);
     }
     Day08Result {
-        current_max_value: *registers.values().max().unwrap() as u64,
-        historic_max_value: u64::try_from(max).ok().unwrap()
+        current_max_value: u64::try_from(*registers.values().max().unwrap())
+            .ok()
+            .unwrap(),
+        historic_max_value: u64::try_from(max).ok().unwrap(),
     }
 }
 
