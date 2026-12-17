@@ -17,42 +17,21 @@ fn solve(input: &str) -> Day09Result {
     let mut garbage_count = 0u64;
     let mut group_level = 0usize;
     let mut is_garbage = false;
-    let mut is_skip = false;
-    for c in input.chars() {
-        if is_skip {
-            is_skip = false;
-        } else {
-            match c {
-                '!' => is_skip = true,
-                '<' => {
-                    if is_garbage {
-                        garbage_count += 1;
-                    } else {
-                        is_garbage = true
-                    }
-                }
-                '>' => is_garbage = false,
-                '{' => {
-                    if is_garbage {
-                        garbage_count += 1;
-                    } else {
-                        group_level += 1
-                    }
-                }
-                '}' => {
-                    if is_garbage {
-                        garbage_count += 1;
-                    } else if group_level > 0 {
-                        score += group_level as u64;
-                        group_level -= 1;
-                    }
-                }
-                _ => {
-                    if is_garbage {
-                        garbage_count += 1
-                    }
-                }
+    let mut chars = input.chars();
+    while let Some(c) = chars.next() {
+        match c {
+            '!' => {
+                chars.next();
             }
+            '>' => is_garbage = false,
+            _ if is_garbage => garbage_count += 1, // match guard
+            '<' => is_garbage = true,
+            '{' => group_level += 1,
+            '}' if group_level > 0 => {
+                score += group_level as u64;
+                group_level -= 1;
+            }
+            _ => {}
         }
     }
     Day09Result {
