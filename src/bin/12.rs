@@ -14,15 +14,15 @@ pub fn part_one(input: &str) -> Option<u64> {
 
 pub fn part_two(input: &str) -> Option<u64> {
     let graph = build_graph(input);
-    let mut groups: Graph = HashMap::new();
+    let mut visited = HashSet::new();
+    let mut groups = 0u64;
     for key in graph.keys() {
-        if !groups.iter().any(|g| g.1.contains(key)) {
-            let mut children: HashSet<usize> = HashSet::new();
-            collect_children(&graph, key, &mut children);
-            groups.insert(*key, Vec::from_iter(children));
+        if !visited.contains(key) {
+            collect_children(&graph, key, &mut visited);
+            groups += 1;
         }
     }
-    Some(groups.len() as u64)
+    Some(groups)
 }
 
 fn build_graph(input: &str) -> Graph {
