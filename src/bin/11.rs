@@ -18,48 +18,44 @@ d = ─────────────────
 */
 
 struct Day11Result {
-    distance: u64,
-    max_distance: u64,
+    distance: u32,
+    max_distance: u32,
 }
 
 pub fn part_one(input: &str) -> Option<u64> {
-    Some(solve(input).distance)
+    Some(solve(input).distance as u64)
 }
 
 pub fn part_two(input: &str) -> Option<u64> {
-    Some(solve(input).max_distance)
+    Some(solve(input).max_distance as u64)
 }
 
 fn solve(input: &str) -> Day11Result {
     let mut q = 0i32;
     let mut r = 0i32;
-    let mut max_distance = 0u64;
+    let mut max_distance = 0u32;
     for dir in input.split(',') {
-        match dir {
-            "n" => r -= 1,
-            "ne" => {
-                q += 1;
-                r -= 1;
-            }
-            "se" => q += 1,
-            "s" => r += 1,
-            "sw" => {
-                q -= 1;
-                r += 1;
-            }
-            "nw" => q -= 1,
+        let (dq, dr) = match dir {
+            "n" => (0, -1),
+            "ne" => (1, -1),
+            "se" => (1, 0),
+            "s" => (0, 1),
+            "sw" => (-1, 1),
+            "nw" => (-1, 0),
             _ => panic!("Unknown direction: {dir}"),
-        }
-        max_distance = max_distance.max(get_distance(q, r));
+        };
+        q += dq;
+        r += dr;
+        max_distance = max_distance.max(distance(q, r));
     }
     Day11Result {
-        distance: get_distance(q, r),
+        distance: distance(q, r),
         max_distance,
     }
 }
 
-fn get_distance(q: i32, r: i32) -> u64 {
-    ((q.abs() + r.abs() + (q + r).abs()) / 2) as u64
+fn distance(q: i32, r: i32) -> u32 {
+    (q.unsigned_abs() + r.unsigned_abs() + (q + r).unsigned_abs()) / 2
 }
 
 #[cfg(test)]
